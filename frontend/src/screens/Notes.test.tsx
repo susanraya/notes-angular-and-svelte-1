@@ -162,4 +162,54 @@ describe("Notes", () => {
 
     expect(screen.getByText("Note editor screen")).toBeInTheDocument();
   });
+
+  it("[AC-015] shows only the notes whose title or body contain the search text", () => {
+    renderScreen();
+
+    const search = screen.getByLabelText("Search notes");
+    fireEvent.change(search, { target: { value: "chai" } });
+
+    // "Mum's chai method" matches on title; every other note (title or body) is filtered out.
+    expect(screen.getByRole("button", { name: /mum's chai method/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /svelte editor spike/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /reading list/i })).not.toBeInTheDocument();
+  });
+
+  it("[AC-015] matches on body text as well as title", () => {
+    renderScreen();
+
+    const search = screen.getByLabelText("Search notes");
+    fireEvent.change(search, { target: { value: "dentist" } });
+
+    expect(
+      screen.getByRole("button", { name: /ring the dentist back about the/i }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("row")).toHaveLength(2); // header row + the one match
+  });
+
+  it("[AC-016] shows a clear no-results message when nothing matches the search", () => {
+    renderScreen();
+
+    const search = screen.getByLabelText("Search notes");
+    fireEvent.change(search, { target: { value: "zzzznomatch" } });
+
+    expect(
+      screen.getByText("No note matches “zzzznomatch”. Clear the search to see all notes."),
+    ).toBeInTheDocument();
+  });
+
+  it("[AC-017] shows the full notes list, newest first, again once the search is cleared", () => {
+    renderScreen();
+
+    const search = screen.getByLabelText("Search notes");
+    fireEvent.change(search, { target: { value: "chai" } });
+    expect(screen.getAllByRole("row")).toHaveLength(2); // header row + the one match
+
+    fireEvent.change(search, { target: { value: "" } });
+
+    const rows = screen.getAllByRole("row").slice(1); // drop the header row
+    expect(rows).toHaveLength(9);
+    // N-0148 has the most recent updated_at (2026-12-04T09:42) of the seed notes.
+    expect((rows[0] as HTMLTableRowElement).cells[1].textContent).toEqual("N-0148");
+  });
 });
