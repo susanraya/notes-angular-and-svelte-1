@@ -1,6 +1,6 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Screen from "./NoteEditor";
 
@@ -51,6 +51,22 @@ describe("NoteEditor", () => {
     ).toBeInTheDocument();
   });
 
+  it("[AC-004] opening an existing note and changing its title or body shows the updated title and body", () => {
+    renderScreen();
+
+    const title = screen.getByLabelText(/title/i);
+    const body = screen.getByLabelText(/body/i);
+
+    // An existing note is open by default (the editor opens the most recent note).
+    expect(title).toHaveValue("Q4 board pack — talking points");
+
+    fireEvent.change(title, { target: { value: "Q4 board pack — updated talking points" } });
+    fireEvent.change(body, { target: { value: "Updated opening line.\n\nRest of the notes." } });
+
+    expect(title).toHaveValue("Q4 board pack — updated talking points");
+    expect(body).toHaveValue("Updated opening line.\n\nRest of the notes.");
+  });
+
   it("[AC-002] body field accepts plain text only, with no markup applied", () => {
     renderScreen();
 
@@ -61,5 +77,42 @@ describe("NoteEditor", () => {
 
     // The literal characters are kept as plain text, nothing is rendered as markup.
     expect(body).toHaveValue("**bold** _not actually formatted_");
+  });
+
+  describe("[AC-005] reopening a previously edited note", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("shows the most recent saved version of the title and body", () => {
+      renderScreen();
+
+      const title = screen.getByLabelText(/title/i);
+      const body = screen.getByLabelText(/body/i);
+
+      fireEvent.change(title, { target: { value: "Renamed title" } });
+      fireEvent.change(body, { target: { value: "Edited body content." } });
+
+      // Let auto-save commit the change to storage.
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+
+      // Switch to a different note via the switcher.
+      const switcher = screen.getByLabelText(/^note$/i);
+      fireEvent.change(switcher, { target: { value: "N-0409" } });
+
+      expect(title).toHaveValue("Sunday prep + groceries");
+
+      // Reopen the edited note later: the saved version is shown, not a stale one.
+      fireEvent.change(switcher, { target: { value: "N-0412" } });
+
+      expect(screen.getByLabelText(/title/i)).toHaveValue("Renamed title");
+      expect(screen.getByLabelText(/body/i)).toHaveValue("Edited body content.");
+    });
   });
 });
