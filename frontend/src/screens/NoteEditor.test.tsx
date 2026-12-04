@@ -21,6 +21,20 @@ describe("NoteEditor", () => {
     localStorage.clear();
   });
 
+  it("[AC-024] shows every note's title and body in English only, with no other-language option", () => {
+    renderScreen();
+
+    const switcher = screen.getByLabelText(/^note$/i);
+    fireEvent.change(switcher, { target: { value: "N-0405" } });
+
+    expect(screen.getByLabelText(/title/i)).toHaveValue("Call — Meera, Fairweather Logistics");
+    expect(screen.getByLabelText(/body/i).value).toContain("45 min, Tuesday 15:00.");
+
+    // No other-language characters anywhere on the screen, and no language picker.
+    expect(document.body.textContent ?? "").not.toMatch(/[一-鿿]/);
+    expect(screen.queryByLabelText(/language/i)).not.toBeInTheDocument();
+  });
+
   it("[AC-001] creates a new note containing exactly the title and plain-text body typed", () => {
     renderScreen();
 

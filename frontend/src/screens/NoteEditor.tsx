@@ -32,7 +32,7 @@ const INITIAL_NOTES = [
   {
     id: "N-0405",
     title: "Call — Meera, Fairweather Logistics",
-    body: "45 min,她 Tuesday 15:00.\n\nThey are running three warehouses on spreadsheets and one very tired Access database. Pain is not the data entry, it is reconciling counts between sites at month end.\n\nBudget exists but sits with the CFO, not with Meera. She asked for a one-pager she can forward — plain, no deck.\n\nNext: send the one-pager by Friday. Follow up on the 11th if nothing comes back.",
+    body: "45 min, Tuesday 15:00.\n\nThey are running three warehouses on spreadsheets and one very tired Access database. Pain is not the data entry, it is reconciling counts between sites at month end.\n\nBudget exists but sits with the CFO, not with Meera. She asked for a one-pager she can forward — plain, no deck.\n\nNext: send the one-pager by Friday. Follow up on the 11th if nothing comes back.",
     created_at: "2026-12-02T15:22:00",
     updated_at: "2026-12-02T15:48:00",
   },
