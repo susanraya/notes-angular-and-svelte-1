@@ -7,9 +7,8 @@ import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Input, Label, Select, Table, THead, TBody, TR, TH, TD, Stat, Empty } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 const { Plus, Search, Check, X, ChevronRight, Clock, Edit, AlertCircle, CheckCircle } = Icons;
 
 const DOC = {
@@ -27,12 +26,49 @@ const DEVICE = {
 };
 
 const SECTIONS = [
-  { key: "create", num: "1", label: "Create & edit", title: "Create and edit a note", intro: "Notes are plain text: a title and a body. Nothing else to configure." },
-  { key: "delete", num: "2", label: "Delete a note", title: "Delete a note", intro: "Deleting always asks first, and it is final." },
-  { key: "find", num: "3", label: "List & search", title: "List and search your notes", intro: "One list, newest first, and one search box that reads your own words." },
-  { key: "storage", num: "4", label: "Where notes live", title: "Where your notes live", intro: "Your notes are written to this browser on this device. There is no account and no server copy." },
-  { key: "privacy", num: "5", label: "Privacy & tracking", title: "Privacy and tracking", intro: "No analytics, no third-party scripts, no note content leaving the device." },
-  { key: "language", num: "6", label: "Language", title: "Language", intro: "This version ships in English only." },
+  {
+    key: "create",
+    num: "1",
+    label: "Create & edit",
+    title: "Create and edit a note",
+    intro: "Notes are plain text: a title and a body. Nothing else to configure.",
+  },
+  {
+    key: "delete",
+    num: "2",
+    label: "Delete a note",
+    title: "Delete a note",
+    intro: "Deleting always asks first, and it is final.",
+  },
+  {
+    key: "find",
+    num: "3",
+    label: "List & search",
+    title: "List and search your notes",
+    intro: "One list, newest first, and one search box that reads your own words.",
+  },
+  {
+    key: "storage",
+    num: "4",
+    label: "Where notes live",
+    title: "Where your notes live",
+    intro:
+      "Your notes are written to this browser on this device. There is no account and no server copy.",
+  },
+  {
+    key: "privacy",
+    num: "5",
+    label: "Privacy & tracking",
+    title: "Privacy and tracking",
+    intro: "No analytics, no third-party scripts, no note content leaving the device.",
+  },
+  {
+    key: "language",
+    num: "6",
+    label: "Language",
+    title: "Language",
+    intro: "This version ships in English only.",
+  },
 ];
 
 const TOPICS = [
@@ -41,7 +77,12 @@ const TOPICS = [
     section: "create",
     title: "Create a note",
     body: "Open Notes and press New note. The editor opens with the cursor in the title field. Type a title, press Tab, and write the body. The note exists from the first character you type — there is nothing to click to make it real.",
-    steps: ["Open Notes from the sidebar.", "Press New note.", "Type a title, then Tab into the body.", "Leave the editor whenever you like."],
+    steps: [
+      "Open Notes from the sidebar.",
+      "Press New note.",
+      "Type a title, then Tab into the body.",
+      "Leave the editor whenever you like.",
+    ],
   },
   {
     ref: "1.2",
@@ -72,7 +113,11 @@ const TOPICS = [
     section: "delete",
     title: "Delete a note you no longer need",
     body: "Open the note and press Delete. A confirmation asks you to approve it. Choose Delete note to remove it from the list, or Keep note to cancel — cancelling leaves the note exactly as it was, with its title, body and times untouched.",
-    steps: ["Open the note from the list.", "Press Delete in the editor.", "Confirm with Delete note, or cancel with Keep note."],
+    steps: [
+      "Open the note from the list.",
+      "Press Delete in the editor.",
+      "Confirm with Delete note, or cancel with Keep note.",
+    ],
   },
   {
     ref: "2.2",
@@ -149,12 +194,48 @@ const TOPICS = [
 ];
 
 const QUICK_REF = [
-  { ref: "1.1", section: "create", task: "Create a note", where: "Notes → New note", result: "Empty note opens, ready to type" },
-  { ref: "1.5", section: "create", task: "Save your work", where: "Anywhere in the editor", result: "Writes itself about 1s after you stop typing" },
-  { ref: "2.1", section: "delete", task: "Delete a note", where: "Editor → Delete", result: "Confirms first, then removes it for good" },
-  { ref: "3.1", section: "find", task: "Find a recent note", where: "Top of the notes list", result: "Newest change sits first" },
-  { ref: "3.2", section: "find", task: "Search by text", where: "Search box above the list", result: "Matches title and body as you type" },
-  { ref: "4.1", section: "storage", task: "Keep notes between visits", where: "Nothing to set up", result: "Stored in this browser on this device" },
+  {
+    ref: "1.1",
+    section: "create",
+    task: "Create a note",
+    where: "Notes → New note",
+    result: "Empty note opens, ready to type",
+  },
+  {
+    ref: "1.5",
+    section: "create",
+    task: "Save your work",
+    where: "Anywhere in the editor",
+    result: "Writes itself about 1s after you stop typing",
+  },
+  {
+    ref: "2.1",
+    section: "delete",
+    task: "Delete a note",
+    where: "Editor → Delete",
+    result: "Confirms first, then removes it for good",
+  },
+  {
+    ref: "3.1",
+    section: "find",
+    task: "Find a recent note",
+    where: "Top of the notes list",
+    result: "Newest change sits first",
+  },
+  {
+    ref: "3.2",
+    section: "find",
+    task: "Search by text",
+    where: "Search box above the list",
+    result: "Matches title and body as you type",
+  },
+  {
+    ref: "4.1",
+    section: "storage",
+    task: "Keep notes between visits",
+    where: "Nothing to set up",
+    result: "Stored in this browser on this device",
+  },
 ];
 
 const SECTION_LABEL = SECTIONS.reduce(function (acc, s) {
@@ -206,14 +287,22 @@ export default function Screen() {
         clearTimeout(id);
       };
     },
-    [check.status, check.attempt]
+    [check.status, check.attempt],
   );
 
   const searching = query.trim().length > 0;
   const q = query.trim().toLowerCase();
   const results = searching
     ? TOPICS.filter(function (t) {
-        const hay = (t.title + " " + t.body + " " + (t.steps || []).join(" ") + " " + SECTION_LABEL[t.section]).toLowerCase();
+        const hay = (
+          t.title +
+          " " +
+          t.body +
+          " " +
+          (t.steps || []).join(" ") +
+          " " +
+          SECTION_LABEL[t.section]
+        ).toLowerCase();
         return hay.indexOf(q) !== -1;
       })
     : [];
@@ -261,7 +350,11 @@ export default function Screen() {
 
   const topicBlock = function (t, showSection) {
     return (
-      <article key={t.ref} className="obs-rise grid grid-cols-[44px_1fr] gap-x-4 py-5" style={{ borderTop: "1px solid " + hairline }}>
+      <article
+        key={t.ref}
+        className="obs-rise grid grid-cols-[44px_1fr] gap-x-4 py-5"
+        style={{ borderTop: "1px solid " + hairline }}
+      >
         <span className="tabular-nums pt-[2px] text-[12px]" style={{ color: muted }}>
           §{t.ref}
         </span>
@@ -278,7 +371,10 @@ export default function Screen() {
             {highlight(t.body, query, accent)}
           </p>
           {t.steps ? (
-            <ol className="mt-3 max-w-[60ch] space-y-1 text-[13px] leading-[1.6]" style={{ color: muted }}>
+            <ol
+              className="mt-3 max-w-[60ch] space-y-1 text-[13px] leading-[1.6]"
+              style={{ color: muted }}
+            >
               {t.steps.map(function (step, i) {
                 return (
                   <li key={i} className="grid grid-cols-[22px_1fr]">
@@ -315,12 +411,18 @@ export default function Screen() {
           </p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div>
-              <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.025em] md:text-[38px]" style={{ color: ink }}>
+              <h1
+                className="text-[32px] font-bold leading-[1.08] tracking-[-0.025em] md:text-[38px]"
+                style={{ color: ink }}
+              >
                 Getting started with Notes
               </h1>
-              <p className="mt-3 max-w-[64ch] text-[14px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
-                Six short sections: writing a note, deleting one, finding it again, and exactly where your
-                notes are kept. Everything here happens inside this browser.
+              <p
+                className="mt-3 max-w-[64ch] text-[14px] leading-[1.6]"
+                style={{ color: "#2a2a2a" }}
+              >
+                Six short sections: writing a note, deleting one, finding it again, and exactly
+                where your notes are kept. Everything here happens inside this browser.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -330,7 +432,11 @@ export default function Screen() {
                   navigate("notes");
                 }}
                 className="obs-focus h-11 rounded-none px-5 text-[13px] font-bold tracking-[0.02em]"
-                style={{ backgroundColor: ink, color: brand.backgroundColor, borderRadius: brand.radius }}
+                style={{
+                  backgroundColor: ink,
+                  color: brand.backgroundColor,
+                  borderRadius: brand.radius,
+                }}
               >
                 Go to my notes
                 <ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -349,7 +455,10 @@ export default function Screen() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 py-3" style={{ borderTop: "2px solid " + ink, borderBottom: "1px solid " + hairline }}>
+          <div
+            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 py-3"
+            style={{ borderTop: "2px solid " + ink, borderBottom: "1px solid " + hairline }}
+          >
             <span className="flex items-center gap-2 text-[12px]" style={{ color: muted }}>
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="tabular-nums">Help text last updated {DOC.updated}</span>
@@ -367,10 +476,15 @@ export default function Screen() {
             <h2 className="px-3 pb-2 text-[10px] uppercase" style={labelStyle}>
               Contents
             </h2>
-            <ul style={{ borderTop: "1px solid " + hairline, borderBottom: "1px solid " + hairline }}>
+            <ul
+              style={{ borderTop: "1px solid " + hairline, borderBottom: "1px solid " + hairline }}
+            >
               {SECTIONS.map(navButton)}
             </ul>
-            <p className="mt-4 max-w-[30ch] px-3 text-[12px] leading-[1.6]" style={{ color: muted }}>
+            <p
+              className="mt-4 max-w-[30ch] px-3 text-[12px] leading-[1.6]"
+              style={{ color: muted }}
+            >
               Nothing in this app needs an account, a licence key or a setup step.
             </p>
           </nav>
@@ -379,10 +493,17 @@ export default function Screen() {
           <main>
             {/* Search */}
             <div className="pb-6">
-              <Label htmlFor="help-search" className="block text-[10px] uppercase" style={labelStyle}>
+              <Label
+                htmlFor="help-search"
+                className="block text-[10px] uppercase"
+                style={labelStyle}
+              >
                 Search this help
               </Label>
-              <div className="mt-2 flex items-center gap-2 px-3" style={{ border: "2px solid " + ink, borderRadius: brand.radius }}>
+              <div
+                className="mt-2 flex items-center gap-2 px-3"
+                style={{ border: "2px solid " + ink, borderRadius: brand.radius }}
+              >
                 <Search className="h-4 w-4 shrink-0" aria-hidden="true" style={{ color: muted }} />
                 <Input
                   id="help-search"
@@ -411,10 +532,15 @@ export default function Screen() {
                   </button>
                 ) : null}
               </div>
-              <p aria-live="polite" className="mt-2 text-[12px] tabular-nums" style={{ color: muted }}>
+              <p
+                aria-live="polite"
+                className="mt-2 text-[12px] tabular-nums"
+                style={{ color: muted }}
+              >
                 {searching
                   ? results.length + " of " + TOPICS.length + " topics match “" + query.trim() + "”"
-                  : TOPICS.length + " topics, grouped into 6 sections. This searches the help text, not your notes."}
+                  : TOPICS.length +
+                    " topics, grouped into 6 sections. This searches the help text, not your notes."}
               </p>
             </div>
 
@@ -433,7 +559,11 @@ export default function Screen() {
                             if (searchRef.current) searchRef.current.focus();
                           }}
                           className="obs-focus h-10 rounded-none px-4 text-[13px] font-bold"
-                          style={{ backgroundColor: ink, color: brand.backgroundColor, borderRadius: brand.radius }}
+                          style={{
+                            backgroundColor: ink,
+                            color: brand.backgroundColor,
+                            borderRadius: brand.radius,
+                          }}
                         >
                           Clear search
                         </Button>
@@ -443,7 +573,11 @@ export default function Screen() {
                             navigate("notes");
                           }}
                           className="obs-focus h-10 rounded-none bg-transparent px-4 text-[13px] font-bold"
-                          style={{ border: "2px solid " + ink, color: ink, borderRadius: brand.radius }}
+                          style={{
+                            border: "2px solid " + ink,
+                            color: ink,
+                            borderRadius: brand.radius,
+                          }}
                         >
                           Search my notes instead
                         </Button>
@@ -462,26 +596,50 @@ export default function Screen() {
               <React.Fragment>
                 {/* Quick reference table */}
                 <section aria-labelledby="at-a-glance" className="pb-10">
-                  <h2 id="at-a-glance" className="text-[22px] font-bold tracking-[-0.02em]" style={{ color: ink }}>
+                  <h2
+                    id="at-a-glance"
+                    className="text-[22px] font-bold tracking-[-0.02em]"
+                    style={{ color: ink }}
+                  >
                     At a glance
                   </h2>
-                  <p className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
-                    The whole app in six rows. Select a task to jump to the section that explains it.
+                  <p
+                    className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]"
+                    style={{ color: "#2a2a2a" }}
+                  >
+                    The whole app in six rows. Select a task to jump to the section that explains
+                    it.
                   </p>
                   <div className="mt-4 overflow-x-auto">
                     <Table className="w-full text-[13px] tabular-nums">
                       <THead>
                         <TR style={{ borderBottom: "2px solid " + ink }}>
-                          <TH scope="col" className="w-[58px] py-2 text-left text-[10px] uppercase" style={labelStyle}>
+                          <TH
+                            scope="col"
+                            className="w-[58px] py-2 text-left text-[10px] uppercase"
+                            style={labelStyle}
+                          >
                             Ref
                           </TH>
-                          <TH scope="col" className="py-2 text-left text-[10px] uppercase" style={labelStyle}>
+                          <TH
+                            scope="col"
+                            className="py-2 text-left text-[10px] uppercase"
+                            style={labelStyle}
+                          >
                             Task
                           </TH>
-                          <TH scope="col" className="hidden py-2 text-left text-[10px] uppercase sm:table-cell" style={labelStyle}>
+                          <TH
+                            scope="col"
+                            className="hidden py-2 text-left text-[10px] uppercase sm:table-cell"
+                            style={labelStyle}
+                          >
                             Where
                           </TH>
-                          <TH scope="col" className="py-2 text-left text-[10px] uppercase" style={labelStyle}>
+                          <TH
+                            scope="col"
+                            className="py-2 text-left text-[10px] uppercase"
+                            style={labelStyle}
+                          >
                             What happens
                           </TH>
                         </TR>
@@ -505,7 +663,10 @@ export default function Screen() {
                                   {row.task}
                                 </button>
                               </TD>
-                              <TD className="hidden py-3 align-top sm:table-cell" style={{ color: muted }}>
+                              <TD
+                                className="hidden py-3 align-top sm:table-cell"
+                                style={{ color: muted }}
+                              >
                                 {row.where}
                               </TD>
                               <TD className="py-3 align-top" style={{ color: "#2a2a2a" }}>
@@ -520,52 +681,106 @@ export default function Screen() {
                 </section>
 
                 {/* Active section */}
-                <section aria-labelledby="section-heading" style={{ borderTop: "2px solid " + ink }} className="pt-6">
+                <section
+                  aria-labelledby="section-heading"
+                  style={{ borderTop: "2px solid " + ink }}
+                  className="pt-6"
+                >
                   <p className="text-[10px] uppercase tabular-nums" style={labelStyle}>
                     Section {activeSection.num} of 6
                   </p>
-                  <h2 id="section-heading" className="mt-2 text-[22px] font-bold tracking-[-0.02em]" style={{ color: ink }}>
+                  <h2
+                    id="section-heading"
+                    className="mt-2 text-[22px] font-bold tracking-[-0.02em]"
+                    style={{ color: ink }}
+                  >
                     {activeSection.title}
                   </h2>
-                  <p className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
+                  <p
+                    className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]"
+                    style={{ color: "#2a2a2a" }}
+                  >
                     {activeSection.intro}
                   </p>
 
-                  <div className="mt-5">{activeTopics.map(function (t) {
-                    return topicBlock(t, false);
-                  })}</div>
+                  <div className="mt-5">
+                    {activeTopics.map(function (t) {
+                      return topicBlock(t, false);
+                    })}
+                  </div>
 
                   {active === "storage" ? (
-                    <div className="obs-rise mt-6 p-4" style={{ border: "2px solid " + ink, borderRadius: brand.radius }}>
-                      <h3 className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: ink }}>
+                    <div
+                      className="obs-rise mt-6 p-4"
+                      style={{ border: "2px solid " + ink, borderRadius: brand.radius }}
+                    >
+                      <h3
+                        className="text-[13px] font-bold uppercase tracking-[0.12em]"
+                        style={{ color: ink }}
+                      >
                         This browser, right now
                       </h3>
                       <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                        <Stat className="tabular-nums" label="Notes stored here" value={DEVICE.notes} hint={"Last write " + DEVICE.lastWrite} />
-                        <Stat className="tabular-nums" label="Storage used" value={DEVICE.bytes} hint={"Of about " + DEVICE.quota + " available"} />
-                        <Stat className="tabular-nums" label="Copies elsewhere" value="0" hint="Not synced, not backed up" />
+                        <Stat
+                          className="tabular-nums"
+                          label="Notes stored here"
+                          value={DEVICE.notes}
+                          hint={"Last write " + DEVICE.lastWrite}
+                        />
+                        <Stat
+                          className="tabular-nums"
+                          label="Storage used"
+                          value={DEVICE.bytes}
+                          hint={"Of about " + DEVICE.quota + " available"}
+                        />
+                        <Stat
+                          className="tabular-nums"
+                          label="Copies elsewhere"
+                          value="0"
+                          hint="Not synced, not backed up"
+                        />
                       </div>
-                      <div className="mt-4 flex items-start gap-2 pt-3" style={{ borderTop: "1px solid " + hairline }}>
-                        <AlertCircle className="mt-[2px] h-4 w-4 shrink-0" aria-hidden="true" style={{ color: accent }} />
-                        <p className="max-w-[66ch] text-[13px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
+                      <div
+                        className="mt-4 flex items-start gap-2 pt-3"
+                        style={{ borderTop: "1px solid " + hairline }}
+                      >
+                        <AlertCircle
+                          className="mt-[2px] h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                          style={{ color: accent }}
+                        />
+                        <p
+                          className="max-w-[66ch] text-[13px] leading-[1.6]"
+                          style={{ color: "#2a2a2a" }}
+                        >
                           <span className="font-bold" style={{ color: accent }}>
                             Warning:
                           </span>{" "}
-                          clearing this browser's site data deletes all {DEVICE.notes} notes. There is no copy on a server
-                          and no export in this version.
+                          clearing this browser's site data deletes all {DEVICE.notes} notes. There
+                          is no copy on a server and no export in this version.
                         </p>
                       </div>
                     </div>
                   ) : null}
 
                   {active === "privacy" ? (
-                    <div className="obs-rise mt-6 p-4" style={{ border: "2px solid " + ink, borderRadius: brand.radius }}>
-                      <h3 className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: ink }}>
+                    <div
+                      className="obs-rise mt-6 p-4"
+                      style={{ border: "2px solid " + ink, borderRadius: brand.radius }}
+                    >
+                      <h3
+                        className="text-[13px] font-bold uppercase tracking-[0.12em]"
+                        style={{ color: ink }}
+                      >
                         Connection check
                       </h3>
-                      <p className="mt-2 max-w-[66ch] text-[13px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
-                        Run the one request this app can make. Open your browser's network panel first and watch what goes:
-                        a health ping with no note content and no identifier attached.
+                      <p
+                        className="mt-2 max-w-[66ch] text-[13px] leading-[1.6]"
+                        style={{ color: "#2a2a2a" }}
+                      >
+                        Run the one request this app can make. Open your browser's network panel
+                        first and watch what goes: a health ping with no note content and no
+                        identifier attached.
                       </p>
                       <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Button
@@ -573,46 +788,80 @@ export default function Screen() {
                           disabled={check.status === "checking"}
                           onClick={function () {
                             setCheck(function (c) {
-                              return { status: "checking", attempt: c.attempt + 1, at: null, ms: null };
+                              return {
+                                status: "checking",
+                                attempt: c.attempt + 1,
+                                at: null,
+                                ms: null,
+                              };
                             });
                           }}
                           className="obs-focus h-10 rounded-none px-4 text-[13px] font-bold disabled:opacity-60"
-                          style={{ backgroundColor: ink, color: brand.backgroundColor, borderRadius: brand.radius }}
+                          style={{
+                            backgroundColor: ink,
+                            color: brand.backgroundColor,
+                            borderRadius: brand.radius,
+                          }}
                         >
-                          {check.status === "checking" ? "Checking…" : check.status === "idle" ? "Run connection check" : "Run check again"}
+                          {check.status === "checking"
+                            ? "Checking…"
+                            : check.status === "idle"
+                              ? "Run connection check"
+                              : "Run check again"}
                         </Button>
                         {check.status === "checking" ? (
-                          <span className="obs-blink text-[12px] uppercase tabular-nums" style={labelStyle}>
+                          <span
+                            className="obs-blink text-[12px] uppercase tabular-nums"
+                            style={labelStyle}
+                          >
                             GET /health · waiting for response
                           </span>
                         ) : null}
                       </div>
 
                       {check.status === "ok" ? (
-                        <div className="obs-rise mt-4 flex items-start gap-2 p-3" style={{ border: "1px solid " + hairline }}>
-                          <CheckCircle className="mt-[2px] h-4 w-4 shrink-0" aria-hidden="true" style={{ color: ink }} />
+                        <div
+                          className="obs-rise mt-4 flex items-start gap-2 p-3"
+                          style={{ border: "1px solid " + hairline }}
+                        >
+                          <CheckCircle
+                            className="mt-[2px] h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                            style={{ color: ink }}
+                          />
                           <div>
                             <p className="text-[13px] font-bold" style={{ color: ink }}>
                               Passed — GET /health returned 200 OK
                             </p>
                             <p className="mt-1 text-[12px] tabular-nums" style={{ color: muted }}>
-                              {check.ms} ms · {check.at} · 0 bytes of note content sent · 0 third-party requests
+                              {check.ms} ms · {check.at} · 0 bytes of note content sent · 0
+                              third-party requests
                             </p>
                           </div>
                         </div>
                       ) : null}
 
                       {check.status === "error" ? (
-                        <div className="obs-rise mt-4 flex items-start gap-2 p-3" style={{ border: "2px solid " + accent }}>
-                          <AlertCircle className="mt-[2px] h-4 w-4 shrink-0" aria-hidden="true" style={{ color: accent }} />
+                        <div
+                          className="obs-rise mt-4 flex items-start gap-2 p-3"
+                          style={{ border: "2px solid " + accent }}
+                        >
+                          <AlertCircle
+                            className="mt-[2px] h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                            style={{ color: accent }}
+                          />
                           <div>
                             <p className="text-[13px] font-bold" style={{ color: accent }}>
                               Failed — the health endpoint did not answer
                             </p>
-                            <p className="mt-1 max-w-[62ch] text-[12px] leading-[1.6] tabular-nums" style={{ color: "#2a2a2a" }}>
-                              Attempted {check.at}. You are most likely offline. Your notes are unaffected: they are read
-                              and written in this browser, so writing, searching and deleting all keep working with no
-                              connection at all.
+                            <p
+                              className="mt-1 max-w-[62ch] text-[12px] leading-[1.6] tabular-nums"
+                              style={{ color: "#2a2a2a" }}
+                            >
+                              Attempted {check.at}. You are most likely offline. Your notes are
+                              unaffected: they are read and written in this browser, so writing,
+                              searching and deleting all keep working with no connection at all.
                             </p>
                           </div>
                         </div>
@@ -629,12 +878,18 @@ export default function Screen() {
 
                 {/* Footer */}
                 <footer className="mt-10 pt-5" style={{ borderTop: "2px solid " + ink }}>
-                  <h2 className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: ink }}>
+                  <h2
+                    className="text-[13px] font-bold uppercase tracking-[0.12em]"
+                    style={{ color: ink }}
+                  >
                     That is the whole app
                   </h2>
-                  <p className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]" style={{ color: "#2a2a2a" }}>
-                    No account to set up, no sign-in, no settings to tune. Open the list and write something — the first
-                    note takes about four seconds.
+                  <p
+                    className="mt-2 max-w-[66ch] text-[14px] leading-[1.6]"
+                    style={{ color: "#2a2a2a" }}
+                  >
+                    No account to set up, no sign-in, no settings to tune. Open the list and write
+                    something — the first note takes about four seconds.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button
@@ -643,7 +898,11 @@ export default function Screen() {
                         navigate("note-editor");
                       }}
                       className="obs-focus h-11 rounded-none px-5 text-[13px] font-bold"
-                      style={{ backgroundColor: ink, color: brand.backgroundColor, borderRadius: brand.radius }}
+                      style={{
+                        backgroundColor: ink,
+                        color: brand.backgroundColor,
+                        borderRadius: brand.radius,
+                      }}
                     >
                       <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
                       Write my first note
