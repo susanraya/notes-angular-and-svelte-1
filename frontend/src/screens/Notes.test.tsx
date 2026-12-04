@@ -1,13 +1,26 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import Screen from "./Notes";
+
+const NOTES_STORAGE_KEY = "notes-list-v1";
 
 function renderScreen() {
   return render(
     <MemoryRouter>
       <Screen />
+    </MemoryRouter>,
+  );
+}
+
+function renderWithEditorRoute() {
+  return render(
+    <MemoryRouter initialEntries={["/notes"]}>
+      <Routes>
+        <Route path="/notes" element={<Screen />} />
+        <Route path="/note-editor" element={<div>Note editor screen</div>} />
+      </Routes>
     </MemoryRouter>,
   );
 }
@@ -91,5 +104,62 @@ describe("Notes", () => {
     expect(
       screen.queryByRole("button", { name: /ring the dentist back about the/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it("[AC-012] orders the notes with the most recently created or updated note at the top", () => {
+    localStorage.setItem(
+      NOTES_STORAGE_KEY,
+      JSON.stringify([
+        {
+          id: "N-0001",
+          title: "Oldest, updated most recently",
+          body: "Oldest created note but edited most recently.",
+          words: 7,
+          created_at: "2026-01-01T08:00",
+          updated_at: "2026-12-04T10:00",
+        },
+        {
+          id: "N-0002",
+          title: "Newest created, never edited",
+          body: "Created most recently, never touched since.",
+          words: 6,
+          created_at: "2026-12-03T09:00",
+          updated_at: "2026-12-03T09:00",
+        },
+        {
+          id: "N-0003",
+          title: "Middle note",
+          body: "Created and updated between the other two.",
+          words: 6,
+          created_at: "2026-06-01T09:00",
+          updated_at: "2026-06-02T09:00",
+        },
+      ]),
+    );
+
+    renderScreen();
+
+    const rows = screen.getAllByRole("row").slice(1); // drop the header row
+    const idsInOrder = rows.map((row) => (row as HTMLTableRowElement).cells[1].textContent);
+
+    expect(idsInOrder).toEqual(["N-0001", "N-0002", "N-0003"]);
+  });
+
+  it("[AC-013] shows an empty state inviting the user to create their first note when there are none", () => {
+    localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify([]));
+
+    renderScreen();
+
+    expect(
+      screen.getByText("No notes in this browser yet. Choose New note to write the first one."),
+    ).toBeInTheDocument();
+  });
+
+  it("[AC-014] opens the selected note for viewing and editing", () => {
+    renderWithEditorRoute();
+
+    fireEvent.click(screen.getByRole("button", { name: /svelte editor spike/i }));
+
+    expect(screen.getByText("Note editor screen")).toBeInTheDocument();
   });
 });
