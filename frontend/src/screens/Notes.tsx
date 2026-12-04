@@ -95,6 +95,18 @@ const ROWS = [
 ];
 const VIEWS = ["All", "Today", "This week", "Untitled"];
 
+const NOTES_STORAGE_KEY = "notes-list-v1";
+
+const loadNotes = () => {
+  try {
+    const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // Storage unavailable (private mode, quota, corrupt value): fall back to the seed rows.
+  }
+  return ROWS;
+};
+
 const day = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(8, 10)}`;
 const stamp = (iso) => `${day(iso)}, ${iso.slice(11, 16)}`;
 const headline = (n) => (n.title.trim() ? n.title : n.body.split(" ").slice(0, 6).join(" "));
@@ -104,9 +116,17 @@ export default function Screen() {
   const [view, setView] = React.useState("All");
   const [query, setQuery] = React.useState("");
   const [picked, setPicked] = React.useState([]);
-  const [notes, setNotes] = React.useState(ROWS);
+  const [notes, setNotes] = React.useState(loadNotes);
   const [confirming, setConfirming] = React.useState(false);
   const [flash, setFlash] = React.useState("");
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+    } catch {
+      // Storage unavailable: the removal just won't persist across a reload.
+    }
+  }, [notes]);
   const rule = `2px solid ${brand.primaryColor}`;
   const hair = `1px solid ${mix(brand.primaryColor, 16)}`;
   const inView = (r) =>

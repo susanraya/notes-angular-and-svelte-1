@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, act } from "@testing-library/react";
+import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -13,6 +13,14 @@ function renderScreen() {
 }
 
 describe("NoteEditor", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it("[AC-001] creates a new note containing exactly the title and plain-text body typed", () => {
     renderScreen();
 
@@ -114,5 +122,43 @@ describe("NoteEditor", () => {
       expect(screen.getByLabelText(/title/i)).toHaveValue("Renamed title");
       expect(screen.getByLabelText(/body/i)).toHaveValue("Edited body content.");
     });
+  });
+
+  it("[AC-009] removes the note once the deletion is confirmed", () => {
+    renderScreen();
+
+    expect(screen.getByLabelText(/title/i)).toHaveValue("Q4 board pack — talking points");
+
+    fireEvent.click(screen.getByRole("button", { name: /delete note/i }));
+    fireEvent.click(screen.getByRole("button", { name: /delete for good/i }));
+
+    expect(screen.getByText(/Deleted “Q4 board pack — talking points”\./i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^note$/i)).not.toHaveTextContent(
+      "Q4 board pack — talking points",
+    );
+  });
+
+  it("[AC-010] keeps the note unchanged when the deletion is cancelled", () => {
+    renderScreen();
+
+    fireEvent.click(screen.getByRole("button", { name: /delete note/i }));
+    fireEvent.click(screen.getByRole("button", { name: /keep note/i }));
+
+    expect(screen.getByLabelText(/title/i)).toHaveValue("Q4 board pack — talking points");
+    expect(screen.getByLabelText(/^note$/i)).toHaveTextContent("Q4 board pack — talking points");
+  });
+
+  it("[AC-011] does not bring the deleted note back after the app is reloaded", () => {
+    renderScreen();
+
+    fireEvent.click(screen.getByRole("button", { name: /delete note/i }));
+    fireEvent.click(screen.getByRole("button", { name: /delete for good/i }));
+
+    cleanup();
+    renderScreen();
+
+    expect(screen.getByLabelText(/^note$/i)).not.toHaveTextContent(
+      "Q4 board pack — talking points",
+    );
   });
 });

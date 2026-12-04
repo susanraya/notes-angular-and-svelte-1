@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import Screen from "./Notes";
 
@@ -13,6 +13,14 @@ function renderScreen() {
 }
 
 describe("Notes", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it("[AC-003] displays a note saved with an empty title using its body text, not blocked from the list", () => {
     renderScreen();
 
@@ -32,5 +40,56 @@ describe("Notes", () => {
       .closest("tr");
     expect(row).not.toBeNull();
     expect(row).toHaveTextContent("Untitled");
+  });
+
+  it("[AC-009] removes the note from the list once the deletion is confirmed", () => {
+    renderScreen();
+
+    const target = screen.getByRole("button", { name: /ring the dentist back about the/i });
+    const checkbox = screen.getByRole("checkbox", {
+      name: new RegExp(target.textContent ?? "", "i"),
+    });
+    fireEvent.click(checkbox);
+    fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /confirm delete/i }));
+
+    expect(
+      screen.queryByRole("button", { name: /ring the dentist back about the/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("[AC-010] keeps the note in the list when the deletion is cancelled", () => {
+    renderScreen();
+
+    const target = screen.getByRole("button", { name: /ring the dentist back about the/i });
+    const checkbox = screen.getByRole("checkbox", {
+      name: new RegExp(target.textContent ?? "", "i"),
+    });
+    fireEvent.click(checkbox);
+    fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^keep$/i }));
+
+    expect(
+      screen.getByRole("button", { name: /ring the dentist back about the/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("[AC-011] does not bring the deleted note back after the app is reloaded", () => {
+    renderScreen();
+
+    const target = screen.getByRole("button", { name: /ring the dentist back about the/i });
+    const checkbox = screen.getByRole("checkbox", {
+      name: new RegExp(target.textContent ?? "", "i"),
+    });
+    fireEvent.click(checkbox);
+    fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /confirm delete/i }));
+
+    cleanup();
+    renderScreen();
+
+    expect(
+      screen.queryByRole("button", { name: /ring the dentist back about the/i }),
+    ).not.toBeInTheDocument();
   });
 });

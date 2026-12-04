@@ -58,6 +58,18 @@ const INITIAL_NOTES = [
   },
 ];
 
+const NOTES_STORAGE_KEY = "note-editor-notes-v1";
+
+function loadNotes() {
+  try {
+    const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // Storage unavailable (private mode, quota, corrupt value): fall back to the seed notes.
+  }
+  return INITIAL_NOTES;
+}
+
 function fmtDate(iso) {
   if (!iso) return "—";
   const [d] = iso.split("T");
@@ -97,11 +109,17 @@ export default function Screen() {
   const neutral = brand.neutralColor;
   const bg = brand.backgroundColor;
 
-  const [notes, setNotes] = React.useState(INITIAL_NOTES);
-  const [activeId, setActiveId] = React.useState(INITIAL_NOTES[0].id);
+  const [notes, setNotes] = React.useState(loadNotes);
+  const initialOrdered = React.useMemo(
+    () => [...notes].sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const initialActive = initialOrdered[0] || null;
+  const [activeId, setActiveId] = React.useState(initialActive ? initialActive.id : null);
   const [draft, setDraft] = React.useState({
-    title: INITIAL_NOTES[0].title,
-    body: INITIAL_NOTES[0].body,
+    title: initialActive ? initialActive.title : "",
+    body: initialActive ? initialActive.body : "",
   });
   const [saveState, setSaveState] = React.useState("idle");
   const [savedAt, setSavedAt] = React.useState(null);
@@ -121,6 +139,14 @@ export default function Screen() {
     () => [...notes].sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1)),
     [notes],
   );
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+    } catch {
+      // Storage unavailable: the removal just won't persist across a reload.
+    }
+  }, [notes]);
 
   // debounce: typing -> saving
   React.useEffect(() => {
