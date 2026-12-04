@@ -6,6 +6,7 @@ import * as UI from "@/lib/ui";
 import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
+import { loadFromStorage, saveToStorage } from "@/lib/storage";
 
 const { Button, Input, Textarea, Label, Select, Table, THead, TBody, TR, TH, TD, Empty } = UI;
 
@@ -61,13 +62,7 @@ const INITIAL_NOTES = [
 const NOTES_STORAGE_KEY = "note-editor-notes-v1";
 
 function loadNotes() {
-  try {
-    const raw = localStorage.getItem(NOTES_STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // Storage unavailable (private mode, quota, corrupt value): fall back to the seed notes.
-  }
-  return INITIAL_NOTES;
+  return loadFromStorage(NOTES_STORAGE_KEY, INITIAL_NOTES);
 }
 
 function fmtDate(iso) {
@@ -141,11 +136,7 @@ export default function Screen() {
   );
 
   React.useEffect(() => {
-    try {
-      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
-    } catch {
-      // Storage unavailable: the removal just won't persist across a reload.
-    }
+    saveToStorage(NOTES_STORAGE_KEY, notes);
   }, [notes]);
 
   // debounce: typing -> saving

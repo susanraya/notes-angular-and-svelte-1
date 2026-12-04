@@ -6,6 +6,7 @@ import * as UI from "@/lib/ui";
 import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
+import { loadFromStorage, saveToStorage } from "@/lib/storage";
 
 const { Select, Switch } = UI;
 
@@ -97,15 +98,7 @@ const VIEWS = ["All", "Today", "This week", "Untitled"];
 
 const NOTES_STORAGE_KEY = "notes-list-v1";
 
-const loadNotes = () => {
-  try {
-    const raw = localStorage.getItem(NOTES_STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // Storage unavailable (private mode, quota, corrupt value): fall back to the seed rows.
-  }
-  return ROWS;
-};
+const loadNotes = () => loadFromStorage(NOTES_STORAGE_KEY, ROWS);
 
 const day = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(8, 10)}`;
 const stamp = (iso) => `${day(iso)}, ${iso.slice(11, 16)}`;
@@ -121,11 +114,7 @@ export default function Screen() {
   const [flash, setFlash] = React.useState("");
 
   React.useEffect(() => {
-    try {
-      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
-    } catch {
-      // Storage unavailable: the removal just won't persist across a reload.
-    }
+    saveToStorage(NOTES_STORAGE_KEY, notes);
   }, [notes]);
   const rule = `2px solid ${brand.primaryColor}`;
   const hair = `1px solid ${mix(brand.primaryColor, 16)}`;

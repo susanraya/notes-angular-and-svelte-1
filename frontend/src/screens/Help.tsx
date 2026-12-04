@@ -470,6 +470,21 @@ export default function Screen() {
           </div>
         </header>
 
+        <div
+          className="mt-6 flex items-start gap-3 px-4 py-3"
+          style={{ border: "2px solid " + accent, borderRadius: brand.radius }}
+        >
+          <AlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+            style={{ color: accent }}
+          />
+          <p className="text-[13px] leading-[1.55]" style={{ color: ink }}>
+            Your notes live only in this browser, on this device. They are never sent to a server or
+            synced anywhere else, and clearing your browser data will remove them for good.
+          </p>
+        </div>
+
         <div className="mt-8 grid gap-8 lg:grid-cols-[216px_1fr] lg:gap-12">
           {/* Contents */}
           <nav aria-label="Help contents" className="lg:sticky lg:top-6 lg:self-start">
